@@ -1,4 +1,10 @@
-# Blocking vs Non-Blocking
+# SystemVerilog vs Verilog
+
+# Sensitivity list
+
+# Blocking vs Non-Blocking assignment
+
+# Packed vs Unpacked
 
 # Coding Style
 
@@ -11,11 +17,20 @@
 - Pipe staging
 - Clock Domain
 
+# define, Parameter, localparam, pvalue, Package, `include
+## Define
+
+##
+
 
 # Clock domain crossing
 
 # async vs sync Flop Reset
 
-# define,  localparam, pvalue, Parameter, Package,
+# Compilation, Elaboration & Simulation
+## Compilation
 
-#
+## Elabortion
+
+## Simulation
+
