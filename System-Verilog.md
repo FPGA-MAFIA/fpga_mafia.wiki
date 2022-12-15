@@ -57,6 +57,7 @@ value
 ## Single bit — synchronizer with feedback acknowledge
 ## gfifo
 ## MCP: Multi-Cycle-Path
+## PLL
 
 # async vs sync Flop Reset
 
