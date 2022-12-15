@@ -1,5 +1,13 @@
 # Motivation 
 
+# git vs github
+## github features:
+### issues
+### assignment
+### Milestones
+### Pull requests
+### Discussions
+
 # Simple guide
 ### git Clone
 
