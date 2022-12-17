@@ -6,7 +6,7 @@ https://github.com/amichai-bd/riscv_manycore_mesh_fpga/tree/main/doc
 ## Git
 https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/Git
 
-## systemverilog
+## SystemVerilog
 https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog
 
 ## Project-Tools
