@@ -1,9 +1,26 @@
 # SystemVerilog vs Verilog
+## assignments: always vs assign
 ## Sensitivity list
 ## SystemVerilog always types
+While in Verilog, always assignments types are determined using the sensitive list & the Block/Non-Blocking assignment,  
+in SystemVerilog we use dedicated always_\<*\> blocks to enforce correctness:
 - always_comb
+Is equivalent to Verilog ```always @*``` 
+Any combinatoric error such as "inferred latch", "combinatoric loop" etc. will be reported in compilation.
 - always_ff
+Is equivalent to Verilog ```always @(posedge clk)``` 
+This will also enforce the correct usage of "Non-Blocking" assignment within the logic
+```systemverilog
+         always_ff @(posedge clk) begin  \
+            if (rst) q <='0;             \
+            else     q <= in;            \
+         end
+```
+
+Is equivalent to Verilog ```always @(posedge clk)``` 
 - always_latch
+
+
 ## reg, wire, logic
 ## systemverilog typedef:
 - enum
