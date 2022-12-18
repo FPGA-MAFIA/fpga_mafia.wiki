@@ -4,10 +4,9 @@ For architectural, micro-Architecture & specification, please see the repository
 https://github.com/amichai-bd/riscv_manycore_mesh_fpga/tree/main/doc
 
 ## Git
-https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/Git
+[Git](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/Git)
 
 ## SystemVerilog
-https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog
-
+[SystemVerilog](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog)
 ## Project-Tools
-https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/Project-Tools
+[Project-Tools](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/Project-Tools)
