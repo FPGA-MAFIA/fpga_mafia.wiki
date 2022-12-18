@@ -267,6 +267,7 @@ always_ff @(posedge clk) begin
    x <= y;      // non-blocking assignment
    z <= x + y;  // non-blocking assignment - z is getting the x evaluation from the **previous clock cycle** and not the previous line.
 end
+```
 
 Please note:
 - Never mix blocking & non-Blocking assignments
