@@ -1,9 +1,12 @@
 # Table of Contents
-1. [SystemVerilog vs Verilog](#SystemVerilog-vs-Verilog)
-   1. [assignments: always vs assign](#assignments-always-vs-assign)
-   1. [Sensitivity list](#Sensitivity-list)
-   1. [reg, wire, logic](#reg-wire-logic)
-1. [Blocking vs Non-Blocking assignment](#Blocking-vs-Non-Blocking-assignment)
+1. [SystemVerilog vs Verilog](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#systemverilog-vs-verilog)
+   1. [assignments: always vs assign](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#assignments-always-vs-assign)
+      1. [assign](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#assign)
+      1. [always and SystemVerilog always type](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#always-and-systemverilog-always-type)
+   1. [Sensitivity list](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#sensitivity-list)
+   1. [reg, wire, logic](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#reg-wire-logic)
+   1. [systemverilog typedef:](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#systemverilog-typedef)
+1. [Blocking vs Non-Blocking assignment](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#blocking-vs-non-blocking-assignment)
 1. [multiple dimensional arrays](#multiple-dimensional-arrays)
 1. [Coding Style](#Coding-Style)
    1. [signal decliration](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#signal-decliration)
@@ -177,18 +180,96 @@ Generally, whenever you want a logical signal in your circuit, the `logic` type 
 Overall, logic is a more powerful and flexible data type than wire and reg in SystemVerilog. Using logic instead of wire and reg in SystemVerilog designs is generally recommended.
 
 ## systemverilog typedef:
-the typedef keyword defines a new type alias for an existing type. It allows you to create a new name for an existing type, which can make your code more readable and easier to maintain.
-example:
-```systemverilog
-
+the typedef keyword defines a new type alias for an existing type. It allows you to create a new name for an existing type, making your code more readable and easier to maintain.  
+Example:
+```SystemVerilog 
+typedef logic [31:0] t_addres;
+typedef logic [3:0] t_tq_id;
+```
+typedef can also be used to create type aliases for user-defined types, such as structures or unions.  
+For example:
+- enum
+```SystemVerilog 
+typedef enum logic [1:0] {
+        RED         = 2'b00,
+        YELLOW      = 2'b01,
+        GREEN       = 2'b10,
+        RED_YELLOW  = 2'b11
+} t_state;
+```
+- struct
+```systemverilog 
+typedef struct packed {
+    logic         valid;
+    t_opcode      opcode;
+    t_address     address;
+    t_data        data;
+} t_req ;
+```
+accessing a struct field is state forward.  
+Example:
+```SystemVerilog
+t_req request;
+t_address  new_address;
+assign new_address = request.address;// accessing the address field from the request struct
 ```
 
-- enum
-- struct
 - union
+```systemverilog 
+typedef struct packed {
+    logic         valid;  // 1 bit
+    logic [5:0]   date;   // 6 bit
+    logic [2:0]   opcode; // 3 bit
+} t_a_type ;              // 10 bit in total
+typedef struct packed {
+    logic         valid;  // 1 bit
+    logic [4:0]   address;// 5 bit
+    logic [1:0]   opcode; // 2 bit
+    logic [1:0]   rsrd;   // 2 bit
+} t_b_type ;              // 10 bit in total
+
+typedef union {
+  t_a_type a; // 10 bit
+  t_b_type b; // 10 bit
+} t_union;    // the union is still 10 bit!
+```
+Using the union, we can access any field using the union type:
+```systemverilog 
+t_union physical_io;
+t_a_type a_bus;
+t_b_type b_bus;
+// assign 2 different types on to the same physical port:
+assign physical_io = sel ? a_bus : b_bus;
+// Then we can access any field on the physical_io:
+assign address = physical_io.b.address[4:0];
+assign data    = physical_io.a.data[5:0];
+```
 
 # Blocking vs Non-Blocking assignment
+The main difference between these two types of assignments is how they are executed in relation to the rest of the code in a design.  
+Blocking assignments are executed immediately and block the execution of any other statements until the assignment is completed.  
+They are denoted by the `=` operator and are commonly used for simple assignments or for modeling combinational logic. For example:
+```systemverilog
+always_comb begin
+   x = y;      // blocking assignment
+   z = x + y;  // blocking assignment - z is getting the x evaluation from the previous line
+end
+```
+On the other hand, non-blocking assignments are executed at the end of a time step and do not block the execution of other statements.  
+They are denoted by the `<=` operator and are commonly used for modeling sequential logic or updating registers.  
+For example:
+```systemverilog
+always_ff @(posedge clk) begin
+   x <= y;      // non-blocking assignment
+   z <= x + y;  // non-blocking assignment - z is getting the x evaluation from the **previous clock cycle** and not the previous line.
+end
 
+Please note:
+- Never mix blocking & non-Blocking assignments
+- Use non-Blocking assignments with sequential logic, such as Flops
+- It is recommended to have all sequential logic wrapped in `macros
+this means we can get a design without any visible non-Blocking assignments
+And we are very specific about the sequential logic, which has the non-Blocking assignments hidden in the `macros.
 
 # multiple dimensional arrays
 ## Packed vs Unpacked
@@ -281,11 +362,17 @@ https://github.com/amichai-bd/riscv_manycore_mesh_fpga/discussions/27
 # async vs sync Flop Reset
 
 # Compilation, Elaboration & Simulation
+In SystemVerilog, the process of designing and testing a digital hardware system typically involves three main stages: compilation, elaboration, and simulation.
+
+## precompile
+This is the first stage of the process, where the SystemVerilog source files are preprocessed to resolve any `include statements and `macros, and to perform any other necessary preprocessing tasks. A preprocessor tool typically performs the precompile stage, which generates a preprocessed version of the source files.
+
 ## Compilation
+This is the first stage of the process, where the SystemVerilog source code is compiled into an intermediate form that can be used for further processing. During compilation, the source code is checked for syntax errors and other issues and is transformed into a form that the next process stage can process.
 
 ## Elabortion
+This is the second stage of the process, where the compiled code is elaborated into a structural description of the digital system. During elaboration, the code is analyzed to determine the structure and interconnections of the various modules and blocks of code in the design.
 
 ## Simulation
+This is the final stage of the process, where the elaborated design is simulated to verify its behavior. During simulation, the digital system is modeled and tested using a variety of input stimuli and test cases to ensure that it behaves as expected.
 
-
-***
