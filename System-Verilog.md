@@ -1,3 +1,45 @@
+# Table of Contents
+1. [SystemVerilog vs Verilog](#SystemVerilog-vs-Verilog)
+   1. [assignments: always vs assign](#assignments-always-vs-assign)
+   1. [Sensitivity list](#Sensitivity-list)
+   1. [reg, wire, logic](#reg-wire-logic)
+1. [Blocking vs Non-Blocking assignment](#Blocking-vs-Non-Blocking-assignment)
+1. [multiple dimensional arrays](#multiple-dimensional-arrays)
+1. [Coding Style](#Coding-Style)
+   1. [signal decliration](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#signal-decliration)
+   1. [Naming convention](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#naming-convention)
+1. [define, Parameter, localparam, pvalue, Package, `include](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#define-parameter-localparam-pvalue-package-include)
+   1. [`include](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#include)
+   1. [Guarding macros](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#guarding-macros)
+   1. [`Define](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#define)
+   1. [macros](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#macros)
+   1. [Parameter, localparam, Package](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#parameter-localparam-package)
+1. [module, function, macro](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#module-function-macro)
+   1. [common examples:](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#common-examples)
+      1. [Mux](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#mux)
+      1. [Counter](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#counter)
+      1. [State-Machine](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#state-machine)
+      1. [Find_First](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#find_first)
+      1. [Shift register](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#shift-register)
+      1. [Register-File](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#register-file)
+      1. [Pipe-Line](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#pipe-line)
+1. [Clock domain crossing](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#clock-domain-crossing)
+   1. [Two flip-flop synchronizer](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#two-flip-flop-synchronizer)
+   1. [Single bit — synchronizer with feedback acknowledge](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#single-bit--synchronizer-with-feedback-acknowledge)
+   1. [gfifo](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#gfifo)
+   1. [MCP: Multi-Cycle-Path](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#mcp-multi-cycle-path)
+1. [PLL](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#pll)
+[async vs sync Flop Reset](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#async-vs-sync-flop-reset)
+1. [Compilation, Elaboration & Simulation](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#compilation-elaboration--simulation)
+   1. [Compilation](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#compilation)
+   1. [Elabortion](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#elabortion)
+   1. [Simulation](https://github.com/amichai-bd/riscv_manycore_mesh_fpga/wiki/System-Verilog#simulation)
+
+
+***
+***
+
+
 # SystemVerilog vs Verilog
 Verilog and SystemVerilog are both hardware description languages (HDLs) that are used to model, design, and verify digital and mixed-signal systems. Verilog is a standard in the field of electronic design automation (EDA) and is widely used for design and verification of digital circuits. SystemVerilog is an extension of Verilog that includes additional features and capabilities for more advanced design and verification tasks.
 
@@ -245,3 +287,5 @@ https://github.com/amichai-bd/riscv_manycore_mesh_fpga/discussions/27
 
 ## Simulation
 
+
+***
