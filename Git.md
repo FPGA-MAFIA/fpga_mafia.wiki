@@ -1,13 +1,13 @@
 # Motivation 
 Git is a version control system that allows developers to track and manage changes to their codebase over time. Using Git can be beneficial for several reasons:
 1. Collaboration: Git makes it easier for multiple developers to work on the same codebase simultaneously by providing a central repository where code changes can be tracked and merged.
-1. History: Git keeps a complete history of all changes made to the codebase, which makes it easy to roll back to previous versions or to see who made specific changes.
-1. Branching: Git allows developers to create separate branches of the codebase, which can be used to experiment with new features or to fix bugs without affecting the main codebase.
+1. History: Git keeps a complete history of all codebase changes, making it easy to roll back to previous versions or see who made specific changes.
+1. Branching: Git allows developers to create separate branches of the codebase, which can experiment with new features or fix bugs without affecting the main codebase.
 1. Reuse: Git makes it easy to share code with other developers or to reuse code from other projects by using features such as branching and merging.
 Overall, using Git can help developers to work more efficiently, to track and manage code changes more effectively, and to collaborate more effectively with other developers.
 
 # git vs github
-Git and GitHub are two related but distinct tools that are often used together in software development.
+Git and GitHub are two related but distinct tools often used in software development.
 
 Git is a version control system that allows developers to track and manage changes to their codebase over time. Git allows developers to create a local repository on their own machine where they can track and manage code changes, and it also provides tools for merging and sharing code with other developers.
 
@@ -50,7 +50,7 @@ Once a pull request has been created, other developers can review the changes an
 # Simple guide
 ### git Clone
 1. go to a directory where you want the repository cloned into
-> cd <path-to-folder>
+> cd \<path-to-folder\>
 1. use the git clone command to generate a folder with your local copy. you may create your own tree name
 > git clone https://github.com/amichai-bd/riscv_manycore_mesh_fpga.git \<unique-folder-name\>
 
