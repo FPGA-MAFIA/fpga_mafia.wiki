@@ -70,14 +70,16 @@ Any combinatoric error such as "inferred latch" or "combinatoric loop"  will be 
 Unlike the `assign`, within an `always_comb` the left-hand side signal may get multiple assignments.  
 some examples:
 ```systemverilog
+//mux
 always_comb begin
    if(sel==1'b0)
       out = in1;
-   else
+   else //(sel ==1'b1)
       out = in2;
 end
 ```
 ```systemverilog
+//legal if without else
 always_comb begin
    out = '0; //default value
    if(condition == TRUE)
@@ -85,6 +87,7 @@ always_comb begin
 end
 ```
 ```systemverilog
+//legal multiple assignment to left-hand side within same always_comb
 logic [31:0] sum_all;
 logic [31:0] vec[9:0]
 always_comb begin
@@ -95,6 +98,7 @@ end //for
 end
 ```
 ```systemverilog
+//using new assignments in for loop into next loop iteration. 
 logic [31:0] fibb [9:0]
 always_comb begin
 fibb[0] = 0;
