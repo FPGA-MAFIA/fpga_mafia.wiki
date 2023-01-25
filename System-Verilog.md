@@ -351,11 +351,10 @@ typedef struct packed {
 } t_my_struct;
 ... 
 etc.
-...
-
-
-importing a package
 ```
+
+
+importing a package:
 ```systemverilog
 // package declaration
 package my_package;
