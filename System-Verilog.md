@@ -272,7 +272,7 @@ end
 Please note:
 - Never mix blocking & non-Blocking assignments
 - Use non-Blocking assignments with sequential logic, such as Flops
-- It is recommended to have all sequential logic wrapped in `macros
+- It is recommended to have all sequential logic wrapped in \`macros   
 this means we can get a design without any visible non-Blocking assignments
 And we are very specific about the sequential logic, which has the non-Blocking assignments hidden in the `macros.
 
