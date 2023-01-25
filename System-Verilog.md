@@ -298,8 +298,79 @@ And we are very specific about the sequential logic, which has the non-Blocking 
 ### `include
 #### Guarding macros
 #### `Define
+\<TODO\>
 ### macros
+\<TODO\>
 ### Parameter, localparam, Package
+In SystemVerilog, both localparam and parameter are used to define constants, but there are some key differences between the two:
+- localparam is used to define constants within a module or an interface, and it cannot be overridden by any other module or interface. It can only be accessed within the same module or interface where it is defined. The value of a localparam is determined during the elaboration phase of the simulation and cannot be changed during runtime.
+- parameter is also used to define constants within a module or an interface, but it can be overridden by a higher-level module or interface. It can be accessed by any module or interface that is instantiating the module or interface where it is defined. The value of a parameter can be determined during both the elaboration and runtime phases of the simulation, allowing it to be changed during runtime via a defparam statement.   
+Example for passing a parameter in module instace:
+```systemverilog
+module top;
+// instantiate the module
+my_module #(8, 16) 
+my_instance (
+ .clk(clk),
+ .rst(rst),
+ .in_req(in_req),
+ .out_rsp(out_rsp)
+)
+//module content
+...
+
+endmodule
+
+module my_module (
+    parameter WIDTH = 8, //defualt value 
+    parameter DEPTH = 16 //defualt value 
+)(
+    input logic clk,
+    input logic rst,
+    input t_req  in_req,
+    output t_req out_rsp
+);
+    // module contents
+    ...
+endmodule
+```
+
+In summary, localparam are more restrictive and cannot be overridden, and are used for defining constants that are not intended to change during runtime. While parameter are more flexible, and can be overridden, and are used for defining constants that can change during runtime.
+
+#### Package
+A SystemVerilog package is a collection of data types, functions, and other constructs that can be used to organize and reuse design elements. 
+A package allows you to encapsulate related functionality and make it available to other parts of the design, without having to duplicate code. It also provides a way to organize and manage the design hierarchy by grouping related elements together. Packages can be used to define interfaces, data types, and classes that can be shared across multiple design modules, making it easier to reuse and maintain the design. They also provide a way to hide implementation details, while exposing a clear and consistent interface to other parts of the design.
+
+```systemverilog
+// package declaration
+package my_package;
+    // package contents (data types, structs, enums, parameters, functions, etc.)
+endpackage
+
+// module declaration
+module my_module;
+    import my_package::*;
+(
+    input   logic   clk,
+    input   logic   rst,
+    input   t_req   req, // "t_req" type is a typdef struct from the "my_package"
+    output  t_rsp   rsp  // "t_rsp" type is a typdef struct from the "my_package"
+);
+always_comb begin
+    for (int i = 0; i < ITERATIONS; i++) begin //ITERATIONS is a parameter declared in "my_package"
+        // do something
+    end
+end
+assign t_rsp.header  = ...; // the t_rsp struct fields are described in "my_package"
+assign t_rsp.data    = ...;
+assign t_rsp.address = ...;
+assign t_rsp.opcode  = ...;
+
+endmodule
+
+```
+
+
 ###
 value
 
