@@ -304,12 +304,12 @@ And we are very specific about the sequential logic, which has the non-Blocking 
 ### Parameter, localparam, Package
 In SystemVerilog, both localparam and parameter are used to define constants, but there are some key differences between the two:
 - localparam is used to define constants within a module or an interface, and it cannot be overridden by any other module or interface. It can only be accessed within the same module or interface where it is defined. The value of a localparam is determined during the elaboration phase of the simulation and cannot be changed during runtime.
-- parameter is also used to define constants within a module or an interface, but it can be overridden by a higher-level module or interface. It can be accessed by any module or interface that is instantiating the module or interface where it is defined. The value of a parameter can be determined during both the elaboration and runtime phases of the simulation, allowing it to be changed during runtime via a defparam statement.   
-Example for passing a parameter in module instace:
+- parameter is also used to define constants within a module or an interface, but a higher-level module or interface can override it. It can be accessed by any module that instantiates the module where it is defined. The value of a parameter can be determined during both the elaboration and runtime phases of the simulation.
+Example for passing a parameter in module instance:
 ```systemverilog
 module top;
 // instantiate the module
-my_module #(8, 16) 
+my_module #(.WIDTH(8), .DEPTH(16)) 
 my_instance (
  .clk(clk),
  .rst(rst),
@@ -322,7 +322,7 @@ my_instance (
 endmodule
 
 module my_module (
-    parameter WIDTH = 8, //defualt value 
+    parameter WIDTH = 8, //defualt value
     parameter DEPTH = 16 //defualt value 
 )(
     input logic clk,
@@ -335,12 +335,27 @@ module my_module (
 endmodule
 ```
 
-In summary, localparam are more restrictive and cannot be overridden, and are used for defining constants that are not intended to change during runtime. While parameter are more flexible, and can be overridden, and are used for defining constants that can change during runtime.
+In summary, localparam are more restrictive and cannot be overridden. In contrast, parameters are more flexible and can be overridden.
 
 #### Package
 A SystemVerilog package is a collection of data types, functions, and other constructs that can be used to organize and reuse design elements. 
-A package allows you to encapsulate related functionality and make it available to other parts of the design, without having to duplicate code. It also provides a way to organize and manage the design hierarchy by grouping related elements together. Packages can be used to define interfaces, data types, and classes that can be shared across multiple design modules, making it easier to reuse and maintain the design. They also provide a way to hide implementation details, while exposing a clear and consistent interface to other parts of the design.
+A package allows you to encapsulate related functionality and make it available to other parts of the design without duplicating code. It also provides a way to organize and manage the design hierarchy by grouping related elements together. Packages can be used to define interfaces, data types, and classes that can be shared across multiple design modules, making it easier to reuse and maintain the design. They also provide a way to hide implementation details, while exposing a clear and consistent interface to other parts of the design.
+Example:
+```systemverilog
+package my_pkg;
+parameter NUM_ELEMENTS  = 6;
+...
+typedef struct packed {
+    logic [1:0]            A;
+    logic [NUM_ELEMTS-1:0] B;    
+} t_my_struct;
+... 
+etc.
+...
 
+
+importing a package
+```
 ```systemverilog
 // package declaration
 package my_package;
