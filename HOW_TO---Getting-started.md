@@ -1,7 +1,7 @@
 # Welcome to RVC_ASAP tool-chain tutorial!! 
 ## (0) Download a text editor  
 - vscode: https://code.visualstudio.com/download  
-- add usefully extensions (vim, powershell, git-bash, Systemverilog, venus Terminal)  
+- add usefully extensions (python, Systemverilog, venus Terminal, Copilot, Diff,Spell Checker)  
 
 ## (1) Download gitbash for Windows  
 https://gitforwindows.org/  
