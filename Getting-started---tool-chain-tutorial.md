@@ -1,4 +1,4 @@
-# Welcome to RVC_ASAP tool-chain tutorial!! 
+# Welcome to tool-chain tutorial!! 
 ## (0) Download a text editor  
 - vscode: https://code.visualstudio.com/download  
 - add usefully extensions (python, Systemverilog, venus Terminal, Copilot, Diff,Spell Checker)  
