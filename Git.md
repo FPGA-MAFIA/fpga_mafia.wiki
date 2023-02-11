@@ -49,8 +49,8 @@ Once a pull request has been created, other developers can review the changes an
 
 # Simple guide- Minimal flow to add to the project 
 ## (1) Clone from repository  
-- ```git clone https://github.com/amichai-bd/riscv_manycore_mesh_fpga.git  ```    
-- ```cd riscv_manycore_mesh_fpga  ```  
+- ```git clone https://github.com/amichai-bd/fpga_mafia.git  ```    
+- ```cd fpga_mafia  ```  
 
 ## (2) Create a new branch  
 ```git checkout -b "branch_name"```  
