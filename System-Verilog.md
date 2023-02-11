@@ -9,7 +9,7 @@
 1. [Blocking vs Non-Blocking assignment](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#blocking-vs-non-blocking-assignment)
 1. [multiple dimensional arrays](#multiple-dimensional-arrays)
 1. [Coding Style](#Coding-Style)
-   1. [signal decliration](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#signal-decliration)
+   1. [signal declaration](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#signal-decliration)
    1. [Naming convention](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#naming-convention)
 1. [define, Parameter, localparam, pvalue, Package, `include](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#define-parameter-localparam-pvalue-package-include)
    1. [`include](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#include)
@@ -35,7 +35,7 @@
 [async vs sync Flop Reset](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#async-vs-sync-flop-reset)
 1. [Compilation, Elaboration & Simulation](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#compilation-elaboration--simulation)
    1. [Compilation](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#compilation)
-   1. [Elabortion](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#elabortion)
+   1. [Elaboration](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#elabortion)
    1. [Simulation](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#simulation)
 
 
@@ -66,7 +66,7 @@ While in Verilog, always assignments types are determined using the sensitive li
 in SystemVerilog we use dedicated always_\<*\> blocks to enforce correctness:
 - always_comb
 Is equivalent to Verilog ```always @*``` 
-Any combinatoric error such as "inferred latch" or "combinatoric loop"  will be reported in the compilation.
+Any combinatorial error such as "inferred latch" or "combinatorial loop"  will be reported in the compilation.
 Unlike the `assign`, within an `always_comb` the left-hand side signal may get multiple assignments.  
 some examples:
 ```systemverilog
@@ -132,7 +132,7 @@ end
 Note that in the sensitivity list of the always_ff we only have the `clk`.
 This will make any of the assignments in the block evaluated **only** on the clock positive edge.
 An implication of this is the fact that the Reset won't have any effect on the flop output without having the Clock toggling.
-Also known as a "synchronised reset flop"
+Also known as a "synchronized reset flop"
 
 ## Sensitivity list
 A sensitivity list is a list of signals used to trigger a procedural block of code. 
@@ -164,11 +164,11 @@ And latches are carefully designed only when they are intended by adding the `al
 The reg and wire data types are used to represent digital signals in a hardware description. The main difference between these two data types is their use and the type of behavior they can describe.
 
 The reg data type represents variables that can be assigned a value within a procedural block of code, such as an always block.   
-reg variables can be used to describe **both** combinational and sequential logic, and they can be assigned a value using blocking(=) and non-blocking (<=) assignments.
+reg variables can be used to describe **both** combinatorial and sequential logic, and they can be assigned a value using blocking(=) and non-blocking (<=) assignments.
 
-The wire data type is used to represent signals that are interconnections between modules or between blocks of code within a module. wire signals can be used to describe combinational logic, and they cannot be assigned a value within a procedural block of code. Instead, they are driven by continuous assignments (using the assign statement) or by the output of a gate or module.
+The wire data type is used to represent signals that are interconnections between modules or between blocks of code within a module. wire signals can be used to describe combinatorial logic, and they cannot be assigned a value within a procedural block of code. Instead, they are driven by continuous assignments (using the assign statement) or by the output of a gate or module.
 
-Note: In Verilog, a signal may be driven by combinatoric logic if it's a wire or reg. this means there is no "real" difference between the two once we synthesize the block. the only difference is that a reg type **can** (but not necessarily) get a non-blocking assignment (as flop output) or be a latch output. which `wire` type can't.
+Note: In Verilog, a signal may be driven by combinatorial logic if it's a wire or reg. this means there is no "real" difference between the two once we synthesize the block. the only difference is that a reg type **can** (but not necessarily) get a non-blocking assignment (as flop output) or be a latch output. which `wire` type can't.
 But what determines if `reg` is a memory cell is the context where it's used!
 
 In SystemVerilog, the `logic` data type is a multi-purpose data type that can represent digital signals in a hardware description.  
@@ -187,7 +187,7 @@ Overall, logic is a more powerful and flexible data type than wire and reg in Sy
 the typedef keyword defines a new type alias for an existing type. It allows you to create a new name for an existing type, making your code more readable and easier to maintain.  
 Example:
 ```SystemVerilog 
-typedef logic [31:0] t_addres;
+typedef logic [31:0] t_address;
 typedef logic [3:0] t_tq_id;
 ```
 typedef can also be used to create type aliases for user-defined types, such as structures or unions.  
@@ -229,7 +229,7 @@ typedef struct packed {
     logic         valid;  // 1 bit
     logic [4:0]   address;// 5 bit
     logic [1:0]   opcode; // 2 bit
-    logic [1:0]   rsrd;   // 2 bit
+    logic [1:0]   rsvd;   // 2 bit
 } t_b_type ;              // 10 bit in total
 
 typedef union {
@@ -252,7 +252,7 @@ assign data    = physical_io.a.data[5:0];
 # Blocking vs Non-Blocking assignment
 The main difference between these two types of assignments is how they are executed in relation to the rest of the code in a design.  
 Blocking assignments are executed immediately and block the execution of any other statements until the assignment is completed.  
-They are denoted by the `=` operator and are commonly used for simple assignments or for modeling combinational logic. For example:
+They are denoted by the `=` operator and are commonly used for simple assignments or for modeling combinatorial logic. For example:
 ```systemverilog
 always_comb begin
    x = y;      // blocking assignment
@@ -280,8 +280,8 @@ And we are very specific about the sequential logic, which has the non-Blocking 
 ## Packed vs Unpacked
 
 # Coding Style
-## signal decliration
-- implicit decliration & decliration type
+## signal declaration
+- implicit declaration & declaration type
 - Module IO
 
 
@@ -322,8 +322,8 @@ my_instance (
 endmodule
 
 module my_module (
-    parameter WIDTH = 8, //defualt value
-    parameter DEPTH = 16 //defualt value 
+    parameter WIDTH = 8, //default value
+    parameter DEPTH = 16 //default value 
 )(
     input logic clk,
     input logic rst,
@@ -347,7 +347,7 @@ parameter NUM_ELEMENTS  = 6;
 ...
 typedef struct packed {
     logic [1:0]            A;
-    logic [NUM_ELEMTS-1:0] B;    
+    logic [NUM_ELEMENTS-1:0] B;    
 } t_my_struct;
 ... 
 etc.
@@ -367,8 +367,8 @@ module my_module;
 (
     input   logic   clk,
     input   logic   rst,
-    input   t_req   req, // "t_req" type is a typdef struct from the "my_package"
-    output  t_rsp   rsp  // "t_rsp" type is a typdef struct from the "my_package"
+    input   t_req   req, // "t_req" type is a typedef struct from the "my_package"
+    output  t_rsp   rsp  // "t_rsp" type is a typedef struct from the "my_package"
 );
 always_comb begin
     for (int i = 0; i < ITERATIONS; i++) begin //ITERATIONS is a parameter declared in "my_package"
@@ -392,9 +392,8 @@ value
 
 # common examples:
 ## Mux
-There are many ways to write a mux in 
-In System Verilog, there are many ways to code a mux.
-In this discussion thread, we will show a couple of examples and what are the implications of them
+In System Verilog, there are many ways to code a mux.  
+We will show a couple of examples and what are the implications of them
 
 Lets use this as the signals:
 ```systemverilog
@@ -437,6 +436,20 @@ always_comb begin
   endcase 
 end
 ```
+## AND_OR mux
+```systemverilog
+logic [MSB:0] in [3:0];
+logic [MSB:0] dec_sel;
+logic [MSB:0] out ;
+
+
+ out  = ({MSB{dec_sel[0]}} & in[0] ) |
+        ({MSB{dec_sel[1]}} & in[1] ) |
+        ({MSB{dec_sel[2]}} & in[2] ) |
+        ({MSB{dec_sel[3]}} & in[3] ) ;
+
+```
+
 
 ### Counter
 using macro:
@@ -460,8 +473,8 @@ end
 
 ### State-Machine
 Guidelines:
-- Use an Enumurate value for the state
-- Have a simple Flip-Flopto sample the state.  
+- Use an Enumerate value for the state
+- Have a simple Flip-Flop to sample the state.   
 Example:
 ```systemverilog
 `RST_VAL_DFF(state, next_sate, clk, rst, IDLE)
@@ -479,8 +492,8 @@ always_comb begin
 next_state = state;
 unique casez (state)
     IDLE: begin
-        if( condition == CONIDITION_MET) begin
-            next_state = FISRT_STATE;
+        if( condition == CONDITION_MET) begin
+            next_state = FIRST_STATE;
         end // if
     end // IDLE
 ...
@@ -497,12 +510,77 @@ https://github.com/amichai-bd/fpga_mafia/discussions/27
 ### Find_First
 
 ### Shift register
+This is a compact and nice way to code a Shift register:
+```systemverilog
+logic [MSB_DATA:0] shift_register [MSB_SHFT:0]
+
+assign shift_register[0] = data_in[MSB_DATA:0];
+`DFF(shift_register[MSB_SHFT:1] , shift_register[MSB_SHFT-1:0] , clk)
+```
 
 ### Register-File
+example of a duel read single write register file:  
+```systemverilog
+logic [31:0][31:0]  Register; 
+logic [4:0] RegDst;
+logic [4:0] RegSrc1;
+logic [4:0] RegSrc2;
+//---- The Register File  ------
+`EN_DFF(Register[RegDst] , RegWrData , Clk , CtrlRegWrEn)
+// --- read Register File --------
+assign RegRdData1 = Register[RegSrc1];
+assign RegRdData2 = Register[RegSrc2];
+
+```
 
 ### Pipe-Line
 
+For a pipe where we accumulate & calculate different attributes we can use a "struct" with relevant fields, and keep adding/overriding then down the pipe:
+ lu_valid, lu_set,lu_tag,hit, miss, mb_hit_cancel, set_ways_mru[3:0], set_ways_valid[3:0], set_ways_victim[3:0],set_ways_hit[3:0], set_ways_enc_hit[2:0], fill_cl_data[127:0], fill_valid, lu_opcode[1:0] // RD_LU, WR_LU,FILL_LU
 
+- Each cycle has the sampled version and the updated version (cache_pipe_lu_q2 ,pre_cache_pipe_lu_q2)
+- Make sure that the assignments all match the correct suffix (q1,q2,q3...)
+- The suffix (pipe stage) should change only when it goes through a Fli-Flop 
+``` `DFF(pre_cache_pipe_lu_q2, cache_pipe_lu_q1, clk) ```
+```systemverilog
+//====================
+//    Pipe stage 1
+//====================
+always_comb begin
+  cache_pipe_lu_q1 ='0; //this is the default value
+  cache_pipe_lu_q1.valid         = ...q1 ;
+  cache_pipe_lu_q1.opcode    = ...q1 ;
+  cache_pipe_lu_q1.set            =  ...q1 ;
+  cache_pipe_lu_q1.tag           =  ...q1 ;
+  cache_pipe_lu_q1.fill_data     =  ...q1 ;
+end //always_comb
+
+
+//====================
+//    Pipe stage 2
+//====================
+`DFF(pre_cache_pipe_lu_q2, cache_pipe_lu_q1, clk)
+always_comb begin
+  cache_pipe_lu_q2                         =pre_cache_pipe_lu_q2; //this is the default value
+  cache_pipe_lu_q2.set_ways_valid = ...q2;
+  cache_pipe_lu_q2.set_ways_tags = ...q2;
+  cache_pipe_lu_q2.set_ways_mru  = ...q2;
+  cache_pipe_lu_q2.set_ways_hit    = ...q2;
+  cache_pipe_lu_q2.hit                    = ...q2;
+  cache_pipe_lu_q2.miss                = ...q2;
+  cache_pipe_lu_q2.data_array_address   = {pre_cache_pipe_lu_q2.set , pre_cache_pipe_lu_q2.set_ways_enc_hit};
+
+end //always_comb
+
+//====================
+//    Pipe stage 3
+//====================
+`DFF(pre_cache_pipe_lu_q3, cache_pipe_lu_q2, clk)
+always_comb begin
+  cache_pipe_lu_q3                        =pre_cache_pipe_lu_q3; //this is the default value
+  .. 
+end
+```
 
 
 # Clock domain crossing
@@ -538,7 +616,7 @@ This is the first stage of the process, where the SystemVerilog source files are
 ## Compilation
 This is the first stage of the process, where the SystemVerilog source code is compiled into an intermediate form that can be used for further processing. During compilation, the source code is checked for syntax errors and other issues and is transformed into a form that the next process stage can process.
 
-## Elabortion
+## Elaboration
 This is the second stage of the process, where the compiled code is elaborated into a structural description of the digital system. During elaboration, the code is analyzed to determine the structure and interconnections of the various modules and blocks of code in the design.
 
 ## Simulation
