@@ -391,9 +391,72 @@ value
 # module, function, macro
 
 # common examples:
-### Mux
+## Mux
 There are many ways to write a mux in 
+In System Verilog, there are many ways to code a mux.
+In this discussion thread, we will show a couple of examples and what are the implications of them
+
+Lets use this as the signals:
+```systemverilog
+logic [3:0] in [3:0];
+logic [1:0] enc_sel;
+logic [3:0] out ;
+```
+
+## Most compact:
+```systemverilog
+assign out = in[enc_sel];
+```
+## Naive If else
+```systemverilog
+always_comb begin
+  if      (enc_sel == 2'b00) out =in[0];
+  else if (enc_sel == 2'b01) out =in[1];
+  else if (enc_sel == 2'b10) out =in[2];
+  else if (enc_sel == 2'b11) out =in[3];
+end
+```
+
+## compact if else - "? : "
+```systemverilog
+assign out = (enc_sel == 2'b00) ? in[0] : 
+             (enc_sel == 2'b01) ? in[1] : 
+             (enc_sel == 2'b10) ? in[2] : 
+                                  in[3] ; // (enc_sel == 2'b11) 
+```
+
+## using case
+```systemverilog
+always_comb begin
+  unique case (enc_sel) 
+  2'b00   : out = in[0];
+  2'b01   : out = in[1];
+  2'b10   : out = in[2];
+  2'b11   : out = in[3];
+  default : out = in[0];
+  endcase 
+end
+```
+
 ### Counter
+using macro:
+``` systemverilog
+assign next_count = count +1;
+`DFF(count, next_count,clk)
+```
+alternatively can write smaller - but I do not recommend it. 
+We like using the ```next_<name>``` with FF
+``` systemverilog
+`DFF(count, (count + 1) , clk)
+```
+
+The macro translates into:
+``` systemverilog
+assign next_count = count +1;
+always_ff  @(posedge clk) begin
+      count <= next_count; 
+end
+```
 
 ### State-Machine
 Guidelines:
