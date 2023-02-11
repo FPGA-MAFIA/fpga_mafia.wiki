@@ -450,6 +450,21 @@ https://github.com/amichai-bd/fpga_mafia/discussions/27
 ## PLL
 
 # async vs sync Flop Reset
+## synchronized Flop Reset
+```systemverilog 
+always_ff @( posedge clk) begin
+   if(reset) out <=0;
+   else      out <= in;
+end
+```
+
+## asynchronized Flop Reset
+```systemverilog 
+always_ff @( posedge clk or posedge reset) begin
+   if(reset) out <=0;
+   else      out <= in;
+end
+```
 
 # Compilation, Elaboration & Simulation
 In SystemVerilog, the process of designing and testing a digital hardware system typically involves three main stages: compilation, elaboration, and simulation.
