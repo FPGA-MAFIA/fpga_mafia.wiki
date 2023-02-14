@@ -60,8 +60,8 @@ Once a pull request has been created, other developers can review the changes an
 - ```git add .```   
 - ```git commit -m 'your commit'  ```   
   
-## (4) Pull from origin/master (to make sure no conflicts)  
-- ```git pull origin master ```  
+## (4) Pull from origin/main (to make sure no conflicts)  
+- ```git pull origin main ```  
 - solve conflicts if needed
   
 ## (5) Push to origin
