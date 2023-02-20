@@ -485,8 +485,23 @@ Or within a "file_list.f" file: `vcs -f file_list.f, where my_file.f contains th
 +define+DEBUG_ON
 _incdir+./include
 ```
+Example for macros:
+```systemverilog
+`ifndef MACROS_VS //GUARDING MACRO
+`define MACROS_VS
 
+`define  DFF(q,i,clk)             \
+         always_ff @(posedge clk) \
+            q<=i;
 
+`define  DECODER(decoded , encoded, valid )  \
+    always_comb begin                        \
+	    decoded = '0 ;                         \
+        if(valid) decoded[encoded] = 1'b1 ;  \
+	  end     
+
+`endif //MACROS_VS
+```
 ### Parameter, localparam, Package
 In SystemVerilog, both localparam and parameter are used to define constants, but there are some key differences between the two:
 - localparam is used to define constants within a module or an interface, and it cannot be overridden by any other module or interface. It can only be accessed within the same module or interface where it is defined. The value of a localparam is determined during the elaboration phase of the simulation and cannot be changed during runtime.
