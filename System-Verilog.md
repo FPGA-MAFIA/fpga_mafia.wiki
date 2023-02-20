@@ -280,10 +280,10 @@ And we are very specific about the sequential logic, which has the non-Blocking 
 ## Packed vs Unpacked
 In SystemVerilog, packed and unpacked arrays are used to represent different types of data storage.  
 Packed arrays store data in a compact, contiguous block of memory, while unpacked arrays store data in separate, non-contiguous memory locations.  
-Packed arrays are usually used when your signal is treated as a single structure, while unpacked arrays are useful for storing arrays of a structure.  
-2 signals my be the same number of bits, but they are not the same "shape"
+Commonly Packed arrays are used when your signal is treated as a single element, while unpacked arrays are useful for storing arrays of a elements.  
+Two signals may be the same number of bits, but they are not the same "shape".  
 
-For example, the following code declares a packed array of 4 bits and an unpacked array of 4 bits:  
+For example, the following code declares a packed,unpacked & mixed arrays of 4 bits:  
 ```systemverilog
 // Packed array declaration
 logic [3:0] packed_array;
