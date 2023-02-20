@@ -1,7 +1,7 @@
 # Welcome to tool-chain tutorial!! 
 ## (0) Download a text editor  
 - vscode: https://code.visualstudio.com/download  
-- add usefully extensions (python, Systemverilog, venus Terminal, Copilot, Diff,Spell Checker)  
+- add useful extensions (python, SystemVerilog, venus Terminal, Copilot, Diff, Spell Checker)  
 
 ## (1) Download gitbash for Windows  
 https://gitforwindows.org/  
@@ -9,16 +9,16 @@ https://gitforwindows.org/
 ## (2) Set gitbash in the vscode  
 - you may configure the ~/.bashrc & ~/.aliases with your preferences.
   
-## (3) Download modelsim  - a system verilog compiler & simulator (lite free version)  
+## (3) Download Modelsim  - a system Verilog compiler & simulator (lite free version)  
 - https://www.intel.com/content/www/us/en/software-kit/660907/intel-quartus-prime-lite-edition-design-software-version-20-1-1-for-windows.html  
 Download indevidual files: modelsim, quartus, "Intel MAX 10 Device Support".  
-  - Note: after all three programs were downloaded, run the Quartus instullation which will automatecly install modelsim & MAX10.  
+  - Note: after all three programs are downloaded, run the Quartus installation, which will automatically install Modelsim & MAX10.  
 
 ## (4) Download the RISCV ToolChain:  
 - https://github.com/xpack-dev-tools/riscv-none-embed-gcc-xpack/releases/ -> File name: "xpack-riscv-none-embed-gcc-10.1.0-1.1-win32-x64.zip")  
-- https://xpack.github.io/riscv-none-embed-gcc/install/  -> follow "Manual install" (Only extract in correct location)  
+- https://xpack.github.io/riscv-none-embed-gcc/install/  -> follow "Manual install" (Only extract in the correct location)  
   
-## (5) Gitbash shell - Set aliases for the copmile & link commands: (add to:  "~/.aliases" or C:\Program Files\Git\etc\profile.d\aliases.sh)  
+## (5) Gitbash shell - Set aliases for the compile & link commands: (add to:  "~/.aliases" or C:\Program Files\Git\etc\profile.d\aliases.sh)  
 alias rv_gcc='/c/Users/amich/AppData/Roaming/xPacks/riscv-none-embed-gcc/xpack-riscv-none-embed-gcc-10.2.0-1.2/bin/riscv-none-embed-gcc.exe'  
 alias rv_objcopy='/c/Users/amich/AppData/Roaming/xPacks/riscv-none-embed-gcc/xpack-riscv-none-embed-gcc-10.2.0-1.2/bin/riscv-none-embed-objcopy.exe'  
 alias rv_objdump='/c/Users/amich/AppData/Roaming/xPacks/riscv-none-embed-gcc/xpack-riscv-none-embed-gcc-10.2.0-1.2/bin/riscv-none-embed-objdump.exe'  
