@@ -345,7 +345,6 @@ always_comb begin
   end//for
 end
 
-
 // Can access a specific bit from the element in the array
 logic [1:0] specific_bits;
 // Example "array_2d[7][5][3:2]"
@@ -364,25 +363,130 @@ assign the_msb = mixed_example[31][95][3][7];
 # Coding Style
 ## signal declaration
 - implicit declaration & declaration type
+In SystemVerilog declaring types are optional, but it is recommended to use them for better readability.
+If you do not explicitly declare a signal type, the default type is a single bit `logic`.
+
+
 - Module IO
 
 
+
 ## Naming convention
-- Module
-- signal
-- instance
-- parameters
-- typedef
-- Pipe staging
-- Clock Domain
+- `Module:`     
+lower case, and use underscores to separate words.
+```systemverilog 
+  module my_module ( 
+    input logic Clock,
+    input logic Reset,
+    ...
+    );
+```
+- `signal:`    
+Option 1: lower case, and use underscores to separate words
+```systemverilog 
+    logic [1:0] my_signal,
+```
+Option 2: CamelCase, may use underscore for specific cases
+```systemverilog 
+    logic [1:0] MySignal,
+    logic [1:0] A2F_MySignal,
+```
+- `instance:`    
+lower case, and use underscores to separate words
+```systemverilog 
+    my_module my_module_inst (
+      .Clock(Clock),
+      .Reset(Reset),
+      ...
+    );
+```
+- `parameters:`  
+HIGH CASE, and use underscores to separate words
+```systemverilog 
+    parameter MY_PARAM = 10;
+```
+- `typedef:`    
+lower case, prefix "t_", and use underscores to separate words
+```systemverilog 
+    typedef logic [1:0] t_my_typedef;
+```
+- `Pipe staging:`  
+Option 1: lower case, suffix underscore "_<pipe_letter><pipe_number>" example: singal_q1, signal_q2,
+```systemverilog 
+    `DFF(signal_q2, signal_q1, clk)
+```
+Option 2: CamelCase, Suffixed PipeLetter and PipeNumber, example: SignalQ1, SignalQ2
+```systemverilog 
+    `DFF(SignalQ2, SignalQ1 , Clk)
+```
+
 
 # define, Parameter, localparam, pvalue, Package, `include
 ### `include
+`include is used to include a file in the current file.
+The pre-compiler will replace the `include with the content of the file.
+The file can be a SystemVerilog file or a text file.
+To allow the pre-compiler to find the file, the file must be in the same directory as the current file, or in a directory that is specified in the +incdir+ compiler option.
+```systemverilog
+`include "my_file.sv"
+```
+### `ifdef, `ifndef, `else, `endif
+`ifdef and `ifndef are used to check if a macro is defined or not.
+`else and `endif are used to define the else and end of the if statement.
+```systemverilog
+`ifdef SIMULATION_ONLY
+  // do something
+`else
+  // do something else
+`endif
+```
+A common use case is to have the same code for both simulation and synthesis.where in simulation you may want to use behavioral memory which is not really synthesizable, and in synthesis you want to use a memory that is provided by a vendor and is synthesizable.
+
+```systemverilog
 #### Guarding macros
-#### `Define
-\<TODO\>
-### macros
-\<TODO\>
+For included files, it is common to use a macro to "guard" the file from being included more than once.  
+This is a common practice to include the same SystemVerilog file multiple times to solve the cases where we want to compile a specific sub unit, so we must add the `include in the subunit header file, but we don't want to include it more than once.  
+By adding the guarding macro, we can include the file in the subunit header file, and in the top level file, and the file will be included only once no matter what hierarchy we are trying to compile.  
+Example: if this file has a global macro that we don't want to be included more than once, we can use the following code:  
+```systemverilog
+`ifndef MY_FILE_SV
+`define MY_FILE_SV
+  ...
+  //the content if the included file>
+  ...
+`endif
+```
+When the include files have this we may include the file as many times we want in the lib, but the content will be visable to the compiler only once.
+*Note:*   
+- The macro name must be unique, so it is recommended to use the file name as the macro name.  
+- `define are non-scoped, so if you have a macro with the same name in a different file, it will be overridden by the macro in the included file.  
+- `define will affect only once the pre-compilation reads the specific file the define is in, so it will not affect any file that was parsed before the file with the define.
+
+### `Define & macros
+It is recommended to use `define in 2 cases:   
+
+1. As guarding macros for included files.  
+2. As define macros that ease the design and readability of the code such as `DFF(q,i,clk), `muxor(out,in_vec,sel), `find_first(first,canidate_vec).    
+
+*Defines should not be used as parameters.
+
+A define that is environment specific should be defined in the environment, and not in the design file.
+Example for defines:   
+`SIM_ONLY, `FPGA_ON, `SYNTH_ON, `EMULATION_ON, `ASSERT_ON, `DEBUG_ON, etc.  
+Should be part of the environment and defined in the compilation command line:  
+Example:  
+``` vcs -sverilog -debug_all +define+SIM_ONLY +define+ASSERT_ON +define+DEBUG_ON +incdir+./include ```   
+Or within a "file_list.f" file: `vcs -f file_list.f, where my_file.f contains the following:   
+```systemverilog
+-sverilog
+-debug_all
++define+SIM_ONLY
++define+ASSERT_ON
++define+DEBUG_ON
+_incdir+./include
+```
+
+
 ### Parameter, localparam, Package
 In SystemVerilog, both localparam and parameter are used to define constants, but there are some key differences between the two:
 - localparam is used to define constants within a module or an interface, and it cannot be overridden by any other module or interface. It can only be accessed within the same module or interface where it is defined. The value of a localparam is determined during the elaboration phase of the simulation and cannot be changed during runtime.
@@ -603,7 +707,8 @@ assign shift_register[0] = data_in[MSB_DATA:0];
 ### Register-File
 example of a duel read single write register file:  
 ```systemverilog
-logic [31:0][31:0]  Register; 
+logic [31:0] Register [31:0]; 
+//logic [31:0][31:0] Register ; //this is valid option to.
 logic [4:0] RegDst;
 logic [4:0] RegSrc1;
 logic [4:0] RegSrc2;
@@ -630,11 +735,11 @@ For a pipe where we accumulate & calculate different attributes we can use a "st
 //====================
 always_comb begin
   cache_pipe_lu_q1 ='0; //this is the default value
-  cache_pipe_lu_q1.valid         = ...q1 ;
+  cache_pipe_lu_q1.valid     = ...q1 ;
   cache_pipe_lu_q1.opcode    = ...q1 ;
-  cache_pipe_lu_q1.set            =  ...q1 ;
-  cache_pipe_lu_q1.tag           =  ...q1 ;
-  cache_pipe_lu_q1.fill_data     =  ...q1 ;
+  cache_pipe_lu_q1.set       =  ...q1 ;
+  cache_pipe_lu_q1.tag       =  ...q1 ;
+  cache_pipe_lu_q1.fill_data =  ...q1 ;
 end //always_comb
 
 
