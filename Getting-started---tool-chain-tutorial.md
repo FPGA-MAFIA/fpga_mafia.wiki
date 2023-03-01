@@ -17,8 +17,11 @@ Download indevidual files: modelsim, quartus, "Intel MAX 10 Device Support".
 ## Download the RISCV ToolChain:  
 - https://github.com/xpack-dev-tools/riscv-none-embed-gcc-xpack/releases/ -> File name: "xpack-riscv-none-embed-gcc-10.1.0-1.1-win32-x64.zip")  
 - https://xpack.github.io/riscv-none-embed-gcc/install/  -> follow "Manual install" (Only extract in the correct location)  
-  
+
+
+
 ## Gitbash shell - Set aliases for the compile & link commands: (add to:  "~/.aliases" or C:\Program Files\Git\etc\profile.d\aliases.sh)  
+*FIXME - this is not correct- should add the ~/.bashrc that path - no need for using the aliases*
 alias rv_gcc='/c/Users/amich/AppData/Roaming/xPacks/riscv-none-embed-gcc/xpack-riscv-none-embed-gcc-10.2.0-1.2/bin/riscv-none-embed-gcc.exe'  
 alias rv_objcopy='/c/Users/amich/AppData/Roaming/xPacks/riscv-none-embed-gcc/xpack-riscv-none-embed-gcc-10.2.0-1.2/bin/riscv-none-embed-objcopy.exe'  
 alias rv_objdump='/c/Users/amich/AppData/Roaming/xPacks/riscv-none-embed-gcc/xpack-riscv-none-embed-gcc-10.2.0-1.2/bin/riscv-none-embed-objdump.exe'  
