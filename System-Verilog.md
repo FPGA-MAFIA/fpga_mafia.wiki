@@ -1,42 +1,42 @@
 # Table of Contents
-1. [SystemVerilog vs Verilog](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#systemverilog-vs-verilog)
-   1. [assignments: always vs assign](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#assignments-always-vs-assign)
-      1. [assign](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#assign)
-      1. [always and SystemVerilog always type](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#always-and-systemverilog-always-type)
-   1. [Sensitivity list](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#sensitivity-list)
-   1. [reg, wire, logic](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#reg-wire-logic)
-   1. [systemverilog typedef:](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#systemverilog-typedef)
-1. [Blocking vs Non-Blocking assignment](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#blocking-vs-non-blocking-assignment)
+1. [SystemVerilog vs Verilog](#systemverilog-vs-verilog)
+   1. [assignments: always vs assign](#assignments-always-vs-assign)
+      1. [assign](#assign)
+      1. [always and SystemVerilog always type](#always-and-systemverilog-always-type)
+   1. [Sensitivity list](#sensitivity-list)
+   1. [reg, wire, logic](#reg-wire-logic)
+   1. [systemverilog typedef:](#systemverilog-typedef)
+1. [Blocking vs Non-Blocking assignment](#blocking-vs-non-blocking-assignment)
 1. [multiple dimensional arrays](#multiple-dimensional-arrays)
 1. [Coding Style](#Coding-Style)
-   1. [signal declaration](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#signal-decliration)
-   1. [Naming convention](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#naming-convention)
-1. [define, Parameter, localparam, pvalue, Package, `include](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#define-parameter-localparam-pvalue-package-include)
-   1. [`include](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#include)
-   1. [Guarding macros](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#guarding-macros)
-   1. [`Define](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#define)
-   1. [macros](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#macros)
-   1. [Parameter, localparam, Package](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#parameter-localparam-package)
-1. [module, function, macro](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#module-function-macro)
-   1. [common examples:](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#common-examples)
-      1. [Mux](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#mux)
-      1. [Counter](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#counter)
-      1. [State-Machine](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#state-machine)
-      1. [Find_First](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#find_first)
-      1. [Shift register](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#shift-register)
-      1. [Register-File](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#register-file)
-      1. [Pipe-Line](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#pipe-line)
-1. [Clock domain crossing](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#clock-domain-crossing)
-   1. [Two flip-flop synchronizer](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#two-flip-flop-synchronizer)
-   1. [Single bit — synchronizer with feedback acknowledge](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#single-bit--synchronizer-with-feedback-acknowledge)
-   1. [gfifo](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#gfifo)
-   1. [MCP: Multi-Cycle-Path](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#mcp-multi-cycle-path)
-1. [PLL](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#pll)
-[async vs sync Flop Reset](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#async-vs-sync-flop-reset)
-1. [Compilation, Elaboration & Simulation](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#compilation-elaboration--simulation)
-   1. [Compilation](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#compilation)
-   1. [Elaboration](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#elabortion)
-   1. [Simulation](https://github.com/amichai-bd/fpga_mafia/wiki/System-Verilog#simulation)
+   1. [signal declaration](#signal-decliration)
+   1. [Naming convention](#naming-convention)
+1. [define, Parameter, localparam, pvalue, Package, `include](#define-parameter-localparam-pvalue-package-include)
+   1. [`include](#include)
+   1. [Guarding macros](#guarding-macros)
+   1. [`Define](#define)
+   1. [macros](#macros)
+   1. [Parameter, localparam, Package](#parameter-localparam-package)
+1. [module, function, macro](#module-function-macro)
+   1. [common examples:](#common-examples)
+      1. [Mux](#mux)
+      1. [Counter](#counter)
+      1. [State-Machine](#state-machine)
+      1. [Find_First](#find_first)
+      1. [Shift register](#shift-register)
+      1. [Register-File](#register-file)
+      1. [Pipe-Line](#pipe-line)
+1. [Clock domain crossing](#clock-domain-crossing)
+   1. [Two flip-flop synchronizer](#two-flip-flop-synchronizer)
+   1. [Single bit — synchronizer with feedback acknowledge](#single-bit--synchronizer-with-feedback-acknowledge)
+   1. [gfifo](#gfifo)
+   1. [MCP: Multi-Cycle-Path](#mcp-multi-cycle-path)
+1. [PLL](#pll)
+[async vs sync Flop Reset](#async-vs-sync-flop-reset)
+1. [Compilation, Elaboration & Simulation](#compilation-elaboration--simulation)
+   1. [Compilation](#compilation)
+   1. [Elaboration](#elabortion)
+   1. [Simulation](#simulation)
 
 
 ***
@@ -502,6 +502,9 @@ Example for macros:
 
 `endif //MACROS_VS
 ```
+
+
+
 ### Parameter, localparam, Package
 In SystemVerilog, both localparam and parameter are used to define constants, but there are some key differences between the two:
 - localparam is used to define constants within a module or an interface, and it cannot be overridden by any other module or interface. It can only be accessed within the same module or interface where it is defined. The value of a localparam is determined during the elaboration phase of the simulation and cannot be changed during runtime.
@@ -589,7 +592,53 @@ endmodule
 ###
 value
 
-# module, function, macro
+# Module, Function, Macro
+In system verilog, there are multiple ways to define a block of code that can be reused.   
+Note: The content of a module, function or macro must be synthesizable to be used in RTL.  
+For verification, it is possible to use non-synthesizable code, and there are other options such as task, class, etc.  
+## Module
+A module is a collection of code that can be instantiated in other modules.
+Using a module is the most common way encapsulate a logical block.
+Module can be reused in multiple places in the design.
+Example:
+```systemverilog
+module my_module (
+    input logic clk,
+    input logic rst,
+    input t_req  in_req,
+    output t_req out_rsp
+);
+    // module contents
+    ...
+endmodule
+```
+
+## Function
+A function is a code that can be called from other modules.
+Using a function is a good way to encapsulate a block of code that can be reused.
+Is systemverilog, function are best to use in asynchronous logic, where the output is combinatorial logic of the inputs (without clock or reset).
+
+Example:
+```systemverilog
+function logic [3:0] some_function(input logic [3:0] in);
+    // function contents
+    ...
+endfunction
+```
+
+## Macro
+A macro is a code that can be called from other modules.
+Macros are parsed by the pre-compilation phase of the compiler, and treated by the compiler as a text replacement. This means that the macro is replaced by the text that is defined in the macro, and the compiler does not see the macro as a hierarchical block.
+Macros are great for synchronous logic such non-blocking assignments -> DFF and all its variants.
+This will allow us to call common logic in a single line, and not have to write it multiple times. without introducing a module or function hierarchy.
+Example:
+```systemverilog
+`define  DFF(q,i,clk)             \
+         always_ff @(posedge clk) \
+            q<=i;
+```
+
+
 
 # common examples:
 ## Mux
@@ -786,7 +835,19 @@ end
 
 
 # Clock domain crossing
+In a multi-clock domain design, the clock domain crossing (CDC) problem arises when a signal is used in a clock domain that is different from the clock domain in which it was generated.   
+The CDC problem is a major concern in the design of high-performance, high-speed, and high-density systems.   
+The CDC problem can be solved by using a clock domain crossing (CDC) solution.   
+A CDC solution is a set of design techniques that are used to transfer data between clock domains.   
+The CDC solution can be implemented
 ## Two flip-flop synchronizer
+Meta-Flop:
+The meta-flop is a two-flip-flop synchronizer that is used to transfer data between clock domains which solves the metastability problem.
+The two flops are connected in series, and connected to the target clock domain.
+This works will when the moving from a slower clock domain to a faster clock domain.
+Incase of moving from a faster clock domain to a slower clock domain, there data will sampled only if the data is stable long enough for the target clock domain to sample it.
+
+
 ## Single bit — synchronizer with feedback acknowledge
 ## gfifo
 ## MCP: Multi-Cycle-Path
